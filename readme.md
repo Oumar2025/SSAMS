@@ -25,6 +25,7 @@ This project is being developed as a university Software Engineering project and
 
 # 📂 Project Structure
 
+
 ### Home Page
 ![Project](Image/Folders.png)
 
@@ -62,7 +63,31 @@ SSAMS
 └── README.md
 ```
 
+# UI Images
+
+## Home Page
+![Project](Image/homepage.png)
+
+## Login
+![Project](Image/ssamsLogin.png)
+
+## Dashboard
+![Project](Image/dashboard.png)
+
+## Student
+![Project](Image/StudentManegement.png)
+
+## CouresManagement.png
+![Project](Image/CouresManagement.png)
+
+
+## Structer
+![Project](Image/AssignmentManagement.png)
+
 ---
+
+
+
 
 # 🗄 Database
 
