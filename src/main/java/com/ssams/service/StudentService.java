@@ -1,0 +1,80 @@
+package com.ssams.service;
+
+import com.ssams.database.DatabaseManager;
+import com.ssams.model.Student;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+
+
+
+public class StudentService {
+
+    public boolean addStudent(Student student) {
+
+        String sql =
+                "INSERT INTO students(student_number,name,email,course_id) VALUES(?,?,?,?)";
+
+        try {
+
+            Connection connection = DatabaseManager.getConnection();
+
+            PreparedStatement statement =
+                    connection.prepareStatement(sql);
+
+            statement.setString(1, student.getStudentNumber());
+            statement.setString(2, student.getName());
+            statement.setString(3, student.getEmail());
+            statement.setInt(4, student.getCourseId());
+
+            int rows = statement.executeUpdate();
+
+            statement.close();
+            DatabaseManager.closeConnection(connection);
+
+            return rows > 0;
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+        return false;
+    }
+
+   
+
+    public boolean updateStudent(Student student) {
+
+        String sql =
+                "UPDATE students SET " +
+                "student_number=?, " +
+                "name=?, " +
+                "email=?, " +
+                "course_id=? " +
+                "WHERE student_id=?";
+
+        try (
+                Connection conn = DatabaseManager.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(sql)
+        ) {
+
+            pstmt.setString(1, student.getStudentNumber());
+            pstmt.setString(2, student.getName());
+            pstmt.setString(3, student.getEmail());
+            pstmt.setInt(4, student.getCourseId());
+            pstmt.setInt(5, student.getStudentId());
+
+            return pstmt.executeUpdate() > 0;
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+        return false;
+    }
+
+}
