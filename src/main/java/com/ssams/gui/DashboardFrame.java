@@ -2,15 +2,16 @@ package com.ssams.gui;
 
 import javax.swing.*;
 import java.awt.*;
+import com.ssams.Session;
 
 public class DashboardFrame extends JFrame {
     private String userName;
     private String role;
 
-    public DashboardFrame(String userName, String role) {
+    public DashboardFrame() {
 
-        this.userName = userName;
-        this.role = role;
+        this.userName = Session.getCurrentUser().getName();
+        this.role = Session.getCurrentUser().getRole();
 
         setTitle("SSAMS Dashboard");
 
@@ -31,6 +32,22 @@ public class DashboardFrame extends JFrame {
                 "SMART STUDENT ASSIGNMENT SUBMISSION MANAGEMENT SYSTEM",
                 SwingConstants.CENTER);
 
+        JLabel welcome = new JLabel(
+
+                "Logged in as : "
+                        + Session.getCurrentUser().getName()
+                        + " ("
+                        + Session.getCurrentUser().getRole()
+                        + ")"
+
+        );
+
+        welcome.setHorizontalAlignment(SwingConstants.CENTER);
+
+        welcome.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+
+        welcome.setForeground(new Color(90, 90, 90));
+
         title.setFont(new Font("Segoe UI", Font.BOLD, 26));
 
         title.setForeground(new Color(25, 55, 109));
@@ -41,28 +58,13 @@ public class DashboardFrame extends JFrame {
 
         topPanel.setBackground(new Color(245, 247, 250));
 
-        topPanel.add(title, BorderLayout.NORTH);
+        JPanel header = new JPanel(new BorderLayout());
 
-        JLabel lblUser = new JLabel(
+        header.add(title, BorderLayout.CENTER);
 
-                "Logged in as : " + userName +
-                        "    |    Role : " + role,
+        header.add(welcome, BorderLayout.SOUTH);
 
-                SwingConstants.CENTER);
-
-        lblUser.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-
-        lblUser.setBorder(BorderFactory.createEmptyBorder(5, 0, 10, 0));
-
-        topPanel.add(lblUser, BorderLayout.SOUTH);
-
-        panel.add(topPanel, BorderLayout.NORTH);
-
-        lblUser.setFont(new Font("Segoe UI", Font.PLAIN, 15));
-
-        lblUser.setForeground(new Color(90, 90, 90));
-
-        panel.add(lblUser, BorderLayout.BEFORE_FIRST_LINE);
+        panel.add(header, BorderLayout.NORTH);
 
         JButton studentButton = createMenuButton("Students");
         studentButton.addActionListener(e -> {
@@ -89,32 +91,7 @@ public class DashboardFrame extends JFrame {
         // Role Permissions
         // ======================================
 
-        if (role.equalsIgnoreCase("Lecturer")) {
-
-            studentButton.setEnabled(false);
-
-            studentButton.setToolTipText(
-                    "Only administrators can manage students.");
-
-            courseButton.setToolTipText(
-                    "Only administrators can manage courses.");
-
-            assignmentButton.setToolTipText(
-                    "Only administrators and lecturers can manage assignments.");
-
-            courseButton.setEnabled(false);
-            studentButton.setToolTipText(
-                    "Only administrators can manage students.");
-
-            courseButton.setToolTipText(
-                    "Only administrators can manage courses.");
-
-            assignmentButton.setToolTipText(
-                    "Only administrators and lecturers can manage assignments.");
-
-        }
-
-        if (role.equalsIgnoreCase("Student")) {
+        if (Session.getCurrentUser().getRole().equalsIgnoreCase("Student")) {
 
             studentButton.setEnabled(false);
             studentButton.setToolTipText(
@@ -146,17 +123,50 @@ public class DashboardFrame extends JFrame {
 
         }
 
-        JPanel centerPanel = new JPanel(new GridLayout(2, 2, 25, 25));
+        JPanel centerPanel = new JPanel(new FlowLayout(
+                FlowLayout.CENTER,
+                30,
+                30));
 
         centerPanel.setBorder(
                 BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
         centerPanel.setBackground(new Color(245, 247, 250));
 
-        centerPanel.add(studentButton);
-        centerPanel.add(courseButton);
-        centerPanel.add(assignmentButton);
-        centerPanel.add(reportButton);
+        // ===============================
+        // Role-Based Dashboard
+        // ===============================
+
+        if (role.equalsIgnoreCase("Admin")) {
+
+            centerPanel.add(studentButton);
+            centerPanel.add(courseButton);
+            centerPanel.add(assignmentButton);
+            centerPanel.add(reportButton);
+
+        }
+
+        else if (role.equalsIgnoreCase("Lecturer")) {
+
+            centerPanel.add(assignmentButton);
+            centerPanel.add(reportButton);
+
+        }
+
+        else if (role.equalsIgnoreCase("Student")) {
+
+            JButton myAssignmentsButton = createMenuButton("My Assignments");
+
+            myAssignmentsButton.addActionListener(e -> {
+
+                new StudentAssignmentFrame();
+
+            });
+
+            centerPanel.add(myAssignmentsButton);
+            centerPanel.add(reportButton);
+
+        }
 
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 

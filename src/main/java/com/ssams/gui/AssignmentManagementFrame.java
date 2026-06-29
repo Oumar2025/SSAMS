@@ -11,6 +11,8 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.Statement;
 
+import com.ssams.Session;
+
 public class AssignmentManagementFrame extends JFrame {
 
     private JTextField txtTitle;
@@ -33,6 +35,18 @@ public class AssignmentManagementFrame extends JFrame {
     private int selectedCourseId = -1;
 
     public AssignmentManagementFrame() {
+        String role = Session.getCurrentUser().getRole();
+
+        if (!(role.equalsIgnoreCase("Admin")
+                || role.equalsIgnoreCase("Lecturer"))) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Access Denied!\nOnly Administrators and Lecturers can manage assignments.");
+
+            dispose();
+            return;
+        }
 
         setTitle("Assignment Management");
 

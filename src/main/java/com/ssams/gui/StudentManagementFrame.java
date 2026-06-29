@@ -16,6 +16,8 @@ import com.ssams.service.StudentService;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.ssams.Session;
+
 public class StudentManagementFrame extends JFrame {
 
     private JTextField txtStudentNumber;
@@ -36,6 +38,19 @@ public class StudentManagementFrame extends JFrame {
     private int selectedStudentId = -1;
 
     public StudentManagementFrame() {
+        // ======================================
+        // Role Security
+        // ======================================
+
+        if (!Session.getCurrentUser().getRole().equalsIgnoreCase("Admin")) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Access Denied!\nOnly Administrators can manage students.");
+
+            dispose();
+            return;
+        }
 
         setTitle("Student Management");
 
@@ -208,6 +223,7 @@ public class StudentManagementFrame extends JFrame {
 
         loadCourses();
         loadStudents();
+        applyPermissions();
 
         setVisible(true);
 
@@ -568,6 +584,33 @@ public class StudentManagementFrame extends JFrame {
         button.setFocusPainted(false);
 
         button.setPreferredSize(new Dimension(100, 35));
+
+    }
+
+    private void applyPermissions() {
+
+        String role = com.ssams.Session
+                .getCurrentUser()
+                .getRole();
+
+        if (role.equalsIgnoreCase("Student")) {
+
+            btnAdd.setEnabled(false);
+            btnUpdate.setEnabled(false);
+            btnDelete.setEnabled(false);
+
+            txtStudentNumber.setEditable(false);
+            txtName.setEditable(false);
+            txtEmail.setEditable(false);
+            cmbCourse.setEnabled(false);
+
+        }
+
+        if (role.equalsIgnoreCase("Lecturer")) {
+
+            btnDelete.setEnabled(false);
+
+        }
 
     }
 

@@ -3,6 +3,8 @@ package com.ssams.gui;
 import com.ssams.model.User;
 import com.ssams.service.UserService;
 
+import com.ssams.Session;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -52,23 +54,24 @@ public class LoginFrame extends JFrame {
 
         if (user != null) {
 
+            Session.setCurrentUser(user);
+
             JOptionPane.showMessageDialog(
                     this,
-                    "Welcome " + user.getName() +
-                            "\nRole : " + user.getRole() +
-                            "\n\nLogin Time : " +
-                            java.time.LocalDateTime.now());
+                    "Welcome " + user.getName()
+                            + "\nRole : " + user.getRole()
+                            + "\nLogin Time : "
+                            + java.time.LocalDate.now());
 
-            new DashboardFrame(
-                    user.getName(),
-                    user.getRole()).setVisible(true);
+            new DashboardFrame().setVisible(true);
 
             dispose();
 
         } else {
 
-            JOptionPane.showMessageDialog(this,
-                    "Invalid Email or Password");
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Invalid Email or Password.");
 
         }
 

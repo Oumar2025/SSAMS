@@ -8,6 +8,8 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
 
+import com.ssams.Session;
+
 public class CourseManagementFrame extends JFrame {
 
     private JTextField txtCourseName;
@@ -25,18 +27,27 @@ public class CourseManagementFrame extends JFrame {
     private int selectedCourseId = -1;
 
     public CourseManagementFrame() {
+        if (!Session.getCurrentUser().getRole().equalsIgnoreCase("Admin")) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Access Denied!\nOnly Administrators can manage courses.");
+
+            dispose();
+            return;
+        }
 
         setTitle("Course Management");
         setSize(700, 450);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setLayout(new BorderLayout(10,10));
+        setLayout(new BorderLayout(10, 10));
 
         // ==========================
         // Top Panel
         // ==========================
 
-        JPanel formPanel = new JPanel(new GridLayout(2,2,10,10));
+        JPanel formPanel = new JPanel(new GridLayout(2, 2, 10, 10));
 
         formPanel.add(new JLabel("Course Name"));
 
@@ -67,17 +78,17 @@ public class CourseManagementFrame extends JFrame {
         // ==========================
 
         model = new DefaultTableModel(
-                new String[]{"Course ID","Course Name"},0){
+                new String[] { "Course ID", "Course Name" }, 0) {
 
             @Override
-            public boolean isCellEditable(int row, int column){
+            public boolean isCellEditable(int row, int column) {
                 return false;
             }
         };
 
         table = new JTable(model);
 
-        add(new JScrollPane(table),BorderLayout.CENTER);
+        add(new JScrollPane(table), BorderLayout.CENTER);
 
         // ==========================
         // Events
@@ -93,15 +104,14 @@ public class CourseManagementFrame extends JFrame {
 
         table.getSelectionModel().addListSelectionListener(e -> {
 
-            if(!e.getValueIsAdjusting() && table.getSelectedRow()!=-1){
+            if (!e.getValueIsAdjusting() && table.getSelectedRow() != -1) {
 
                 int row = table.getSelectedRow();
 
-                selectedCourseId =
-                        Integer.parseInt(model.getValueAt(row,0).toString());
+                selectedCourseId = Integer.parseInt(model.getValueAt(row, 0).toString());
 
                 txtCourseName.setText(
-                        model.getValueAt(row,1).toString());
+                        model.getValueAt(row, 1).toString());
 
             }
 
@@ -116,11 +126,11 @@ public class CourseManagementFrame extends JFrame {
     // Add Course
     // ==========================
 
-    private void addCourse(){
+    private void addCourse() {
 
         String name = txtCourseName.getText().trim();
 
-        if(name.isEmpty()){
+        if (name.isEmpty()) {
 
             JOptionPane.showMessageDialog(this,
                     "Please enter course name.");
@@ -128,7 +138,7 @@ public class CourseManagementFrame extends JFrame {
             return;
         }
 
-        if(service.addCourse(name)){
+        if (service.addCourse(name)) {
 
             JOptionPane.showMessageDialog(this,
                     "Course added successfully.");
@@ -136,7 +146,7 @@ public class CourseManagementFrame extends JFrame {
             clearForm();
             loadCourses();
 
-        }else{
+        } else {
 
             JOptionPane.showMessageDialog(this,
                     "Failed to add course.");
@@ -149,15 +159,15 @@ public class CourseManagementFrame extends JFrame {
     // Load Courses
     // ==========================
 
-    private void loadCourses(){
+    private void loadCourses() {
 
         model.setRowCount(0);
 
         List<Course> courses = service.getAllCourses();
 
-        for(Course c : courses){
+        for (Course c : courses) {
 
-            model.addRow(new Object[]{
+            model.addRow(new Object[] {
 
                     c.getCourseId(),
                     c.getCourseName()
@@ -172,9 +182,9 @@ public class CourseManagementFrame extends JFrame {
     // Update Course
     // ==========================
 
-    private void updateCourse(){
+    private void updateCourse() {
 
-        if(selectedCourseId==-1){
+        if (selectedCourseId == -1) {
 
             JOptionPane.showMessageDialog(this,
                     "Please select a course.");
@@ -184,7 +194,7 @@ public class CourseManagementFrame extends JFrame {
 
         String name = txtCourseName.getText().trim();
 
-        if(name.isEmpty()){
+        if (name.isEmpty()) {
 
             JOptionPane.showMessageDialog(this,
                     "Course name cannot be empty.");
@@ -197,7 +207,7 @@ public class CourseManagementFrame extends JFrame {
         course.setCourseId(selectedCourseId);
         course.setCourseName(name);
 
-        if(service.updateCourse(course)){
+        if (service.updateCourse(course)) {
 
             JOptionPane.showMessageDialog(this,
                     "Course updated successfully.");
@@ -205,7 +215,7 @@ public class CourseManagementFrame extends JFrame {
             clearForm();
             loadCourses();
 
-        }else{
+        } else {
 
             JOptionPane.showMessageDialog(this,
                     "Update failed.");
@@ -218,9 +228,9 @@ public class CourseManagementFrame extends JFrame {
     // Delete Course
     // ==========================
 
-    private void deleteCourse(){
+    private void deleteCourse() {
 
-        if(selectedCourseId==-1){
+        if (selectedCourseId == -1) {
 
             JOptionPane.showMessageDialog(this,
                     "Please select a course.");
@@ -237,9 +247,9 @@ public class CourseManagementFrame extends JFrame {
 
         );
 
-        if(option==JOptionPane.YES_OPTION){
+        if (option == JOptionPane.YES_OPTION) {
 
-            if(service.deleteCourse(selectedCourseId)){
+            if (service.deleteCourse(selectedCourseId)) {
 
                 JOptionPane.showMessageDialog(this,
                         "Course deleted.");
@@ -247,7 +257,7 @@ public class CourseManagementFrame extends JFrame {
                 clearForm();
                 loadCourses();
 
-            }else{
+            } else {
 
                 JOptionPane.showMessageDialog(this,
                         "Delete failed.");
@@ -262,7 +272,7 @@ public class CourseManagementFrame extends JFrame {
     // Clear Form
     // ==========================
 
-    private void clearForm(){
+    private void clearForm() {
 
         txtCourseName.setText("");
 
