@@ -5,22 +5,19 @@ import com.ssams.model.Student;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-
-
+import java.sql.ResultSet;
 
 public class StudentService {
 
     public boolean addStudent(Student student) {
 
-        String sql =
-                "INSERT INTO students(student_number,name,email,course_id) VALUES(?,?,?,?)";
+        String sql = "INSERT INTO students(student_number,name,email,course_id) VALUES(?,?,?,?)";
 
         try {
 
             Connection connection = DatabaseManager.getConnection();
 
-            PreparedStatement statement =
-                    connection.prepareStatement(sql);
+            PreparedStatement statement = connection.prepareStatement(sql);
 
             statement.setString(1, student.getStudentNumber());
             statement.setString(2, student.getName());
@@ -43,12 +40,39 @@ public class StudentService {
         return false;
     }
 
-   
+    public boolean studentNumberExists(String studentNumber) {
+
+        String sql = "SELECT student_id FROM students WHERE student_number=?";
+
+        try (
+
+                Connection conn = DatabaseManager.getConnection();
+
+                PreparedStatement ps = conn.prepareStatement(sql)
+
+        ) {
+
+            ps.setString(1, studentNumber);
+
+            ResultSet rs = ps.executeQuery();
+
+            return rs.next();
+
+        }
+
+        catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+        return false;
+
+    }
 
     public boolean updateStudent(Student student) {
 
-        String sql =
-                "UPDATE students SET " +
+        String sql = "UPDATE students SET " +
                 "student_number=?, " +
                 "name=?, " +
                 "email=?, " +
@@ -57,8 +81,7 @@ public class StudentService {
 
         try (
                 Connection conn = DatabaseManager.getConnection();
-                PreparedStatement pstmt = conn.prepareStatement(sql)
-        ) {
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, student.getStudentNumber());
             pstmt.setString(2, student.getName());
@@ -83,8 +106,7 @@ public class StudentService {
 
         try (
                 Connection conn = DatabaseManager.getConnection();
-                PreparedStatement pstmt = conn.prepareStatement(sql)
-        ) {
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setInt(1, studentId);
 

@@ -7,6 +7,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
+import java.sql.ResultSet;
 
 import com.ssams.Session;
 
@@ -23,7 +24,6 @@ public class CourseManagementFrame extends JFrame {
     private DefaultTableModel model;
 
     private final CourseService service = new CourseService();
-
     private int selectedCourseId = -1;
 
     public CourseManagementFrame() {
@@ -129,6 +129,23 @@ public class CourseManagementFrame extends JFrame {
     private void addCourse() {
 
         String name = txtCourseName.getText().trim();
+        if (service.courseExists(txtCourseName.getText().trim())) {
+
+            JOptionPane.showMessageDialog(
+
+                    this,
+
+                    "Course already exists.",
+
+                    "Duplicate Record",
+
+                    JOptionPane.WARNING_MESSAGE);
+
+            txtCourseName.requestFocus();
+
+            return;
+
+        }
 
         if (name.isEmpty()) {
 

@@ -267,6 +267,24 @@ public class AssignmentManagementFrame extends JFrame {
         String deadline = txtDeadline.getText().trim();
 
         String status = txtStatus.getText().trim();
+        if (service.assignmentExists(
+                txtTitle.getText().trim())) {
+
+            JOptionPane.showMessageDialog(
+
+                    this,
+
+                    "Assignment already exists.",
+
+                    "Duplicate Record",
+
+                    JOptionPane.WARNING_MESSAGE);
+
+            txtTitle.requestFocus();
+
+            return;
+
+        }
 
         if (title.isEmpty()
                 || deadline.isEmpty()

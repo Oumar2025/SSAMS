@@ -6,6 +6,7 @@ import com.ssams.model.Course;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.sql.ResultSet;
 
 public class CourseService {
 
@@ -16,8 +17,7 @@ public class CourseService {
 
         try (
                 Connection conn = DatabaseManager.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)
-        ) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, courseName);
 
@@ -32,6 +32,36 @@ public class CourseService {
         return false;
     }
 
+    public boolean courseExists(String courseName) {
+
+        String sql = "SELECT course_id FROM courses WHERE course_name=?";
+
+        try (
+
+                Connection conn = DatabaseManager.getConnection();
+
+                PreparedStatement ps = conn.prepareStatement(sql)
+
+        ) {
+
+            ps.setString(1, courseName);
+
+            ResultSet rs = ps.executeQuery();
+
+            return rs.next();
+
+        }
+
+        catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+        return false;
+
+    }
+
     // Get All Courses
     public List<Course> getAllCourses() {
 
@@ -42,8 +72,7 @@ public class CourseService {
         try (
                 Connection conn = DatabaseManager.getConnection();
                 Statement stmt = conn.createStatement();
-                ResultSet rs = stmt.executeQuery(sql)
-        ) {
+                ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
 
@@ -68,13 +97,11 @@ public class CourseService {
     // Update Course
     public boolean updateCourse(Course course) {
 
-        String sql =
-                "UPDATE courses SET course_name=? WHERE course_id=?";
+        String sql = "UPDATE courses SET course_name=? WHERE course_id=?";
 
         try (
                 Connection conn = DatabaseManager.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)
-        ) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, course.getCourseName());
             ps.setInt(2, course.getCourseId());
@@ -93,13 +120,11 @@ public class CourseService {
     // Delete Course
     public boolean deleteCourse(int id) {
 
-        String sql =
-                "DELETE FROM courses WHERE course_id=?";
+        String sql = "DELETE FROM courses WHERE course_id=?";
 
         try (
                 Connection conn = DatabaseManager.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)
-        ) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
 

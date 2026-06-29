@@ -16,17 +16,15 @@ import java.util.List;
 public class AssignmentService {
 
     public boolean addAssignment(String title,
-                                 String deadline,
-                                 String status,
-                                 int courseId) {
+            String deadline,
+            String status,
+            int courseId) {
 
-        String sql =
-                "INSERT INTO assignments(title, deadline, status, course_id) VALUES(?,?,?,?)";
+        String sql = "INSERT INTO assignments(title, deadline, status, course_id) VALUES(?,?,?,?)";
 
         try (
                 Connection conn = DatabaseManager.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)
-        ) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, title);
             ps.setString(2, deadline);
@@ -44,6 +42,36 @@ public class AssignmentService {
         return false;
     }
 
+    public boolean assignmentExists(String title) {
+
+        String sql = "SELECT assignment_id FROM assignments WHERE title=?";
+
+        try (
+
+                Connection conn = DatabaseManager.getConnection();
+
+                PreparedStatement ps = conn.prepareStatement(sql)
+
+        ) {
+
+            ps.setString(1, title);
+
+            ResultSet rs = ps.executeQuery();
+
+            return rs.next();
+
+        }
+
+        catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+        return false;
+
+    }
+
     public List<Assignment> getAllAssignments() {
 
         List<Assignment> assignments = new ArrayList<>();
@@ -53,8 +81,7 @@ public class AssignmentService {
         try (
                 Connection conn = DatabaseManager.getConnection();
                 Statement stmt = conn.createStatement();
-                ResultSet rs = stmt.executeQuery(sql)
-        ) {
+                ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
 
@@ -80,16 +107,13 @@ public class AssignmentService {
 
     }
 
-
     public boolean updateAssignment(Assignment assignment) {
 
-        String sql =
-                "UPDATE assignments SET title=?, deadline=?, status=?, course_id=? WHERE assignment_id=?";
+        String sql = "UPDATE assignments SET title=?, deadline=?, status=?, course_id=? WHERE assignment_id=?";
 
         try (
                 Connection conn = DatabaseManager.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)
-        ) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, assignment.getTitle());
             ps.setString(2, assignment.getDeadline());
@@ -111,13 +135,11 @@ public class AssignmentService {
 
     public boolean deleteAssignment(int assignmentId) {
 
-        String sql =
-                "DELETE FROM assignments WHERE assignment_id=?";
+        String sql = "DELETE FROM assignments WHERE assignment_id=?";
 
         try (
                 Connection conn = DatabaseManager.getConnection();
-                PreparedStatement ps = conn.prepareStatement(sql)
-        ) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, assignmentId);
 

@@ -284,11 +284,17 @@ public class StudentManagementFrame extends JFrame {
         }
 
         Student student = new Student();
+        // ================================
+        // Validation
+        // ================================
+
         if (txtStudentNumber.getText().trim().isEmpty()) {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Student Number is required.");
+                    "Student Number is required.",
+                    "Validation Error",
+                    JOptionPane.WARNING_MESSAGE);
 
             txtStudentNumber.requestFocus();
 
@@ -299,29 +305,37 @@ public class StudentManagementFrame extends JFrame {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Student Name is required.");
+                    "Student Name is required.",
+                    "Validation Error",
+                    JOptionPane.WARNING_MESSAGE);
 
             txtName.requestFocus();
 
             return;
         }
 
-        if (txtEmail.getText().trim().isEmpty()) {
+        String email = txtEmail.getText().trim();
+
+        if (email.isEmpty()) {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Email is required.");
+                    "Email is required.",
+                    "Validation Error",
+                    JOptionPane.WARNING_MESSAGE);
 
             txtEmail.requestFocus();
 
             return;
         }
 
-        if (!txtEmail.getText().contains("@")) {
+        if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Invalid Email Address.");
+                    "Please enter a valid email address.",
+                    "Validation Error",
+                    JOptionPane.WARNING_MESSAGE);
 
             txtEmail.requestFocus();
 
@@ -332,7 +346,11 @@ public class StudentManagementFrame extends JFrame {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Please select a course.");
+                    "Please select a course.",
+                    "Validation Error",
+                    JOptionPane.WARNING_MESSAGE);
+
+            cmbCourse.requestFocus();
 
             return;
         }
@@ -346,6 +364,24 @@ public class StudentManagementFrame extends JFrame {
                 courseMap.get(selectedCourse));
 
         StudentService service = new StudentService();
+        if (service.studentNumberExists(
+                txtStudentNumber.getText().trim())) {
+
+            JOptionPane.showMessageDialog(
+
+                    this,
+
+                    "Student Number already exists.",
+
+                    "Duplicate Record",
+
+                    JOptionPane.WARNING_MESSAGE);
+
+            txtStudentNumber.requestFocus();
+
+            return;
+
+        }
 
         boolean success = service.addStudent(student);
 
@@ -374,59 +410,73 @@ public class StudentManagementFrame extends JFrame {
         }
 
         Student student = new Student();
+        // ================================
+        // Validation
+        // ================================
+
         if (txtStudentNumber.getText().trim().isEmpty()) {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Student Number is required.");
+                    "Student Number is required.",
+                    "Validation Error",
+                    JOptionPane.WARNING_MESSAGE);
 
             txtStudentNumber.requestFocus();
 
             return;
         }
-
         if (txtName.getText().trim().isEmpty()) {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Student Name is required.");
+                    "Student Name is required.",
+                    "Validation Error",
+                    JOptionPane.WARNING_MESSAGE);
 
             txtName.requestFocus();
 
             return;
         }
+        String email = txtEmail.getText().trim();
 
-        if (txtEmail.getText().trim().isEmpty()) {
+        if (email.isEmpty()) {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Email is required.");
+                    "Email is required.",
+                    "Validation Error",
+                    JOptionPane.WARNING_MESSAGE);
 
             txtEmail.requestFocus();
 
             return;
         }
 
-        if (!txtEmail.getText().contains("@")) {
+        if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Invalid Email Address.");
+                    "Please enter a valid email address.",
+                    "Validation Error",
+                    JOptionPane.WARNING_MESSAGE);
 
             txtEmail.requestFocus();
 
             return;
         }
-
         if (cmbCourse.getSelectedItem() == null) {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Please select a course.");
+                    "Please select a course.",
+                    "Validation Error",
+                    JOptionPane.WARNING_MESSAGE);
+
+            cmbCourse.requestFocus();
 
             return;
         }
-
         student.setStudentId(selectedStudentId);
         student.setStudentNumber(txtStudentNumber.getText());
         student.setName(txtName.getText());

@@ -15,6 +15,7 @@ C:\Users\admin\SSAMS\src\main\java\com\ssams\model\Course.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\model\Lecturer.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\model\Report.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\model\Student.java
+C:\Users\admin\SSAMS\src\main\java\com\ssams\model\Submission.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\model\User.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\service\AssignmentService.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\service\CourseService.java
@@ -24,5 +25,6 @@ C:\Users\admin\SSAMS\src\main\java\com\ssams\service\ReportGenerator.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\service\ReportService.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\service\StudentAssignmentService.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\service\StudentService.java
+C:\Users\admin\SSAMS\src\main\java\com\ssams\service\SubmissionService.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\service\UserService.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\Session.java
