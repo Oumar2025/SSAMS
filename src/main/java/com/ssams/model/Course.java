@@ -39,7 +39,3 @@ public class Course {
         this.lecturer = lecturer;
     }
 }
-
-
-
-

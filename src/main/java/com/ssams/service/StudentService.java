@@ -77,4 +77,26 @@ public class StudentService {
         return false;
     }
 
+    public boolean deleteStudent(int studentId) {
+
+        String sql = "DELETE FROM students WHERE student_id=?";
+
+        try (
+                Connection conn = DatabaseManager.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(sql)
+        ) {
+
+            pstmt.setInt(1, studentId);
+
+            return pstmt.executeUpdate() > 0;
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+        return false;
+    }
+
 }

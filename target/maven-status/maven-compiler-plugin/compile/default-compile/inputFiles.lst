@@ -6,11 +6,13 @@ C:\Users\admin\SSAMS\src\main\java\com\ssams\gui\AssignmentManagementFrame.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\gui\CourseManagementFrame.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\gui\DashboardFrame.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\gui\LoginFrame.java
+C:\Users\admin\SSAMS\src\main\java\com\ssams\gui\ReportFrame.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\gui\StudentManagementFrame.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\Main.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\model\Assignment.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\model\Course.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\model\Lecturer.java
+C:\Users\admin\SSAMS\src\main\java\com\ssams\model\Report.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\model\Student.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\model\User.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\service\AssignmentService.java
@@ -18,5 +20,6 @@ C:\Users\admin\SSAMS\src\main\java\com\ssams\service\CourseService.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\service\FileManager.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\service\Reportable.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\service\ReportGenerator.java
+C:\Users\admin\SSAMS\src\main\java\com\ssams\service\ReportService.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\service\StudentService.java
 C:\Users\admin\SSAMS\src\main\java\com\ssams\service\UserService.java

@@ -52,10 +52,16 @@ public class LoginFrame extends JFrame {
 
         if (user != null) {
 
-            JOptionPane.showMessageDialog(this,
-                    "Welcome " + user.getName());
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Welcome " + user.getName() +
+                            "\nRole : " + user.getRole() +
+                            "\n\nLogin Time : " +
+                            java.time.LocalDateTime.now());
 
-            new DashboardFrame().setVisible(true);
+            new DashboardFrame(
+                    user.getName(),
+                    user.getRole()).setVisible(true);
 
             dispose();
 

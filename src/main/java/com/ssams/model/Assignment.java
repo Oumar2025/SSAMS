@@ -60,4 +60,7 @@ public class Assignment {
     public void setCourseId(int courseId) {
         this.courseId = courseId;
     }
+
+    
+
 }

@@ -1,18 +1,36 @@
 package com.ssams;
 
+import javax.swing.UIManager;
+
+import javax.swing.*;
+
 import com.ssams.gui.LoginFrame;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        javax.swing.SwingUtilities.invokeLater(() -> {
+        try {
 
-            LoginFrame login = new LoginFrame();
+            for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
 
-            login.setVisible(true);
+                if ("Nimbus".equals(info.getName())) {
 
-        });
+                    UIManager.setLookAndFeel(info.getClassName());
+
+                    break;
+
+                }
+
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+        SwingUtilities.invokeLater(() -> new LoginFrame().setVisible(true));
 
     }
 

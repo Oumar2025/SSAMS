@@ -2,8 +2,10 @@ com\ssams\service\CourseService.class
 com\ssams\gui\AssignmentManagementFrame.class
 com\ssams\service\UserService.class
 com\ssams\model\Student.class
+com\ssams\service\ReportService.class
 com\ssams\model\Assignment.class
 com\ssams\model\Course.class
+com\ssams\gui\AssignmentManagementFrame$1.class
 com\ssams\Main.class
 com\ssams\gui\CourseManagementFrame.class
 com\ssams\gui\StudentManagementFrame.class
@@ -11,7 +13,9 @@ com\ssams\database\DatabaseManager.class
 com\ssams\model\User.class
 com\ssams\model\Lecturer.class
 com\ssams\App.class
+com\ssams\gui\CourseManagementFrame$1.class
 com\ssams\service\AssignmentService.class
 com\ssams\gui\DashboardFrame.class
 com\ssams\gui\LoginFrame.class
+com\ssams\gui\ReportFrame.class
 com\ssams\service\StudentService.class
