@@ -5,6 +5,10 @@ import com.ssams.model.Submission;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+
+import javax.swing.table.DefaultTableModel;
+import java.sql.Statement;
 
 public class SubmissionService {
 
@@ -45,6 +49,104 @@ public class SubmissionService {
 
         return false;
 
+    }
+
+    public DefaultTableModel getAllSubmissions() {
+
+        DefaultTableModel model = new DefaultTableModel();
+
+        model.setColumnIdentifiers(new String[] {
+                "ID",
+                "Student",
+                "Assignment",
+                "File",
+                "Status",
+                "Grade",
+                "Feedback",
+                "Path"
+        });
+
+        String sql = "SELECT s.submission_id, " +
+                "st.name AS student_name, " +
+                "a.title AS assignment_title, " +
+                "s.file_name, " +
+                "s.status, " +
+                "s.grade, " +
+                "s.feedback, " +
+                "s.file_path " +
+                "FROM submissions s " +
+                "JOIN students st ON s.student_id = st.student_id " +
+                "JOIN assignments a ON s.assignment_id = a.assignment_id";
+
+        try (
+
+                Connection conn = DatabaseManager.getConnection();
+
+                Statement stmt = conn.createStatement();
+
+                ResultSet rs = stmt.executeQuery(sql)
+
+        ) {
+
+            while (rs.next()) {
+
+                model.addRow(new Object[] {
+
+                        rs.getInt("submission_id"),
+                        rs.getString("student_name"),
+                        rs.getString("assignment_title"),
+                        rs.getString("file_name"),
+                        rs.getString("status"),
+                        rs.getString("grade"),
+                        rs.getString("feedback"),
+                        rs.getString("file_path")
+
+                });
+
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+        return model;
+    }
+
+    // ===================================================
+    // Review Submission
+    // ===================================================
+
+    public boolean reviewSubmission(int submissionId,
+            String grade,
+            String feedback) {
+
+        String sql = "UPDATE submissions " +
+                "SET grade=?, feedback=?, status='Reviewed' " +
+                "WHERE submission_id=?";
+
+        try (
+
+                Connection conn = DatabaseManager.getConnection();
+
+                PreparedStatement ps = conn.prepareStatement(sql)
+
+        ) {
+
+            ps.setString(1, grade);
+            ps.setString(2, feedback);
+            ps.setInt(3, submissionId);
+
+            return ps.executeUpdate() > 0;
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+        return false;
     }
 
 }

@@ -10,6 +10,7 @@ com\ssams\model\User.class
 com\ssams\gui\StudentAssignmentFrame.class
 com\ssams\service\AssignmentService.class
 com\ssams\gui\DashboardFrame.class
+com\ssams\gui\SubmissionReviewFrame.class
 com\ssams\service\CourseService.class
 com\ssams\model\Submission.class
 com\ssams\model\Student.class

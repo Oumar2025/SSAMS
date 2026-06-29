@@ -1,5 +1,10 @@
 package com.ssams.model;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+
+import com.ssams.database.DatabaseManager;
+
 public class Submission {
 
     private int submissionId;
@@ -87,6 +92,42 @@ public class Submission {
 
     public void setFeedback(String feedback) {
         this.feedback = feedback;
+    }
+
+    public boolean reviewSubmission(int submissionId,
+            String grade,
+            String feedback) {
+
+        String sql = "UPDATE submissions " +
+                "SET grade=?, feedback=?, status='Reviewed' " +
+                "WHERE submission_id=?";
+
+        try (
+
+                Connection conn = DatabaseManager.getConnection();
+
+                PreparedStatement ps = conn.prepareStatement(sql)
+
+        ) {
+
+            ps.setString(1, grade);
+
+            ps.setString(2, feedback);
+
+            ps.setInt(3, submissionId);
+
+            return ps.executeUpdate() > 0;
+
+        }
+
+        catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+        return false;
+
     }
 
 }
