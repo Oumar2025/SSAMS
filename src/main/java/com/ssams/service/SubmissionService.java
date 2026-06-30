@@ -149,4 +149,72 @@ public class SubmissionService {
         return false;
     }
 
+    // =====================================
+    // Student Result
+    // =====================================
+
+    public DefaultTableModel getStudentResults(int studentId) {
+
+        DefaultTableModel model = new DefaultTableModel();
+
+        model.setColumnIdentifiers(new String[] {
+                "Submission ID",
+                "Assignment",
+                "Submit Date",
+                "Status",
+                "Grade",
+                "Feedback",
+                "File"
+        });
+
+        String sql = "SELECT s.submission_id, " +
+                "a.title, " +
+                "s.submit_date, " +
+                "s.status, " +
+                "s.grade, " +
+                "s.feedback, " +
+                "s.file_name " +
+                "FROM submissions s " +
+                "JOIN assignments a ON s.assignment_id = a.assignment_id " +
+                "WHERE s.student_id=? " +
+                "ORDER BY s.submit_date DESC";
+
+        try (
+
+                Connection conn = DatabaseManager.getConnection();
+
+                PreparedStatement ps = conn.prepareStatement(sql)
+
+        ) {
+
+            ps.setInt(1, studentId);
+
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+
+                model.addRow(new Object[] {
+
+                        rs.getInt("submission_id"),
+                        rs.getString("title"),
+                        rs.getString("submit_date"),
+                        rs.getString("status"),
+                        rs.getString("grade"),
+                        rs.getString("feedback"),
+                        rs.getString("file_name")
+
+                });
+
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+        return model;
+
+    }
+
 }

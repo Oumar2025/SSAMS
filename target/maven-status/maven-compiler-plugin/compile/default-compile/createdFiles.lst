@@ -15,6 +15,7 @@ com\ssams\service\CourseService.class
 com\ssams\model\Submission.class
 com\ssams\model\Student.class
 com\ssams\Session.class
+com\ssams\gui\StudentResultFrame.class
 com\ssams\gui\AssignmentManagementFrame$1.class
 com\ssams\gui\CourseManagementFrame.class
 com\ssams\service\SubmissionService.class

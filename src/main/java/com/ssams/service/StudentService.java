@@ -121,4 +121,38 @@ public class StudentService {
         return false;
     }
 
+    public int getStudentIdByUserId(int userId) {
+
+        String sql = "SELECT student_id FROM students WHERE user_id=?";
+
+        try (
+
+                Connection conn = DatabaseManager.getConnection();
+
+                PreparedStatement ps = conn.prepareStatement(sql)
+
+        ) {
+
+            ps.setInt(1, userId);
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+
+                return rs.getInt("student_id");
+
+            }
+
+        }
+
+        catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+        return -1;
+
+    }
+
 }

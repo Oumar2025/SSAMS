@@ -85,7 +85,7 @@ public class DashboardFrame extends JFrame {
                 JButton reviewButton = createMenuButton("Review");
                 reportButton.addActionListener(e -> {
                         new ReportFrame().setVisible(true);
-                        new SubmissionReviewFrame().setVisible(true);
+
                 });
                 reviewButton.addActionListener(e -> {
 
@@ -93,6 +93,14 @@ public class DashboardFrame extends JFrame {
 
                 });
                 JButton logoutButton = createMenuButton("Logout");
+
+                JButton resultButton = createMenuButton("My Results");
+
+                resultButton.addActionListener(e -> {
+
+                        new StudentResultFrame();
+
+                });
 
                 // ======================================
                 // Role Permissions
@@ -147,31 +155,38 @@ public class DashboardFrame extends JFrame {
                 if (role.equalsIgnoreCase("Admin")) {
 
                         centerPanel.add(studentButton);
+
                         centerPanel.add(courseButton);
+
                         centerPanel.add(assignmentButton);
+
                         centerPanel.add(reportButton);
+
+                        centerPanel.add(reviewButton);
 
                 }
 
                 else if (role.equalsIgnoreCase("Lecturer")) {
 
                         centerPanel.add(assignmentButton);
+
                         centerPanel.add(reportButton);
 
-                }
+                        centerPanel.add(reviewButton);
 
-                else if (role.equalsIgnoreCase("Student")) {
+                } else if (role.equalsIgnoreCase("Student")) {
 
                         JButton myAssignmentsButton = createMenuButton("My Assignments");
 
                         myAssignmentsButton.addActionListener(e -> {
 
-                                new StudentAssignmentFrame();
+                                new StudentAssignmentFrame().setVisible(true);
 
                         });
 
                         centerPanel.add(myAssignmentsButton);
-                        centerPanel.add(reportButton);
+
+                        centerPanel.add(resultButton);
 
                 }
 
