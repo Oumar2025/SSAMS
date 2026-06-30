@@ -217,4 +217,125 @@ public class SubmissionService {
 
     }
 
+    public int getSubmittedCount(int studentId) {
+
+        String sql = "SELECT COUNT(*) FROM submissions WHERE student_id=?";
+
+        try (
+                Connection conn = DatabaseManager.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, studentId);
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+
+                return rs.getInt(1);
+
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+        return 0;
+
+    }
+
+    public int getReviewedCount(int studentId) {
+
+        String sql = "SELECT COUNT(*) FROM submissions WHERE student_id=? AND status='Reviewed'";
+
+        try (
+                Connection conn = DatabaseManager.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, studentId);
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+
+                return rs.getInt(1);
+
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+        return 0;
+
+    }
+
+    public int getPendingCount(int studentId) {
+
+        String sql = "SELECT COUNT(*) FROM submissions WHERE student_id=? AND status='Submitted'";
+
+        try (
+                Connection conn = DatabaseManager.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, studentId);
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+
+                return rs.getInt(1);
+
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+        return 0;
+
+    }
+
+    public String getAverageGrade(int studentId) {
+
+        String sql = "SELECT AVG(CASE " +
+                "WHEN grade='A' THEN 4 " +
+                "WHEN grade='B' THEN 3 " +
+                "WHEN grade='C' THEN 2 " +
+                "WHEN grade='D' THEN 1 " +
+                "WHEN grade='E' THEN 0 " +
+                "ELSE NULL END) avgGrade " +
+                "FROM submissions WHERE student_id=?";
+
+        try (
+                Connection conn = DatabaseManager.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, studentId);
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+
+                double avg = rs.getDouble("avgGrade");
+
+                return String.format("%.2f", avg);
+
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+        return "-";
+
+    }
+
 }

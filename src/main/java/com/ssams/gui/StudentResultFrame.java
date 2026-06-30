@@ -67,7 +67,44 @@ public class StudentResultFrame extends JFrame {
 
         bottom.add(btnClose);
 
-        add(bottom, BorderLayout.SOUTH);
+        // ==============================
+        // Top Panel
+        // ==============================
+
+        JPanel topPanel = new JPanel(new BorderLayout());
+
+        topPanel.setBackground(Color.WHITE);
+
+        topPanel.add(title, BorderLayout.NORTH);
+
+        JPanel statsPanel = new JPanel(new GridLayout(1, 4, 15, 15));
+
+        statsPanel.setBorder(
+                BorderFactory.createEmptyBorder(
+                        15,
+                        15,
+                        15,
+                        15));
+
+        lblSubmitted = createStatLabel("Submitted : 0");
+
+        lblReviewed = createStatLabel("Reviewed : 0");
+
+        lblPending = createStatLabel("Pending : 0");
+
+        lblAverage = createStatLabel("Average : -");
+
+        statsPanel.add(lblSubmitted);
+
+        statsPanel.add(lblReviewed);
+
+        statsPanel.add(lblPending);
+
+        statsPanel.add(lblAverage);
+
+        topPanel.add(statsPanel, BorderLayout.CENTER);
+
+        add(topPanel, BorderLayout.NORTH);
 
         btnOpen.addActionListener(e -> openFile());
 
@@ -94,6 +131,23 @@ public class StudentResultFrame extends JFrame {
                 service.getStudentResults(studentId)
 
         );
+
+        lblSubmitted.setText(
+                "Submitted : "
+                        + service.getSubmittedCount(studentId));
+
+        lblReviewed.setText(
+                "Reviewed : "
+                        + service.getReviewedCount(studentId));
+
+        lblPending.setText(
+                "Pending : "
+                        + service.getPendingCount(studentId));
+
+        lblAverage.setText(
+                "Average : "
+                        + service.getAverageGrade(studentId));
+
         table.setRowHeight(30);
 
         table.setFont(new Font("Segoe UI", Font.PLAIN, 13));
@@ -151,6 +205,34 @@ public class StudentResultFrame extends JFrame {
                     "Unable to open file.");
 
         }
+
+    }
+
+    private JLabel createStatLabel(String text) {
+
+        JLabel label = new JLabel(text);
+
+        label.setHorizontalAlignment(SwingConstants.CENTER);
+
+        label.setFont(
+                new Font("Segoe UI",
+                        Font.BOLD,
+                        18));
+
+        label.setOpaque(true);
+
+        label.setBackground(new Color(52, 152, 219));
+
+        label.setForeground(Color.WHITE);
+
+        label.setBorder(
+                BorderFactory.createEmptyBorder(
+                        20,
+                        20,
+                        20,
+                        20));
+
+        return label;
 
     }
 }
