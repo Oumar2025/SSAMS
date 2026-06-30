@@ -15,7 +15,7 @@ public class DashboardFrame extends JFrame {
 
                 setTitle("SSAMS Dashboard");
 
-                setSize(900, 650);
+                setSize(1100, 700);
 
                 setLocationRelativeTo(null);
 
@@ -29,18 +29,23 @@ public class DashboardFrame extends JFrame {
                 panel.setLayout(new BorderLayout());
 
                 JLabel title = new JLabel(
-                                "SMART STUDENT ASSIGNMENT SUBMISSION MANAGEMENT SYSTEM",
+                                "SMART STUDENT ASSIGNMENT SUBMISSION SYSTEM",
                                 SwingConstants.CENTER);
 
+                title.setFont(new Font("Segoe UI", Font.BOLD, 30));
+
+                title.setForeground(new Color(30, 60, 120));
+
                 JLabel welcome = new JLabel(
-
-                                "Logged in as : "
+                                "<html><center>"
+                                                + "<h2>Welcome, "
                                                 + Session.getCurrentUser().getName()
-                                                + " ("
-                                                + Session.getCurrentUser().getRole()
-                                                + ")"
-
-                );
+                                                + " 👋</h2>"
+                                                + "<p>"
+                                                + Session.getCurrentUser().getRole().toUpperCase()
+                                                + " PORTAL</p>"
+                                                + "</center></html>",
+                                SwingConstants.CENTER);
 
                 welcome.setHorizontalAlignment(SwingConstants.CENTER);
 
@@ -66,23 +71,23 @@ public class DashboardFrame extends JFrame {
 
                 panel.add(header, BorderLayout.NORTH);
 
-                JButton studentButton = createMenuButton("Students");
+                JButton studentButton = createMenuButton("👥 Students");
                 studentButton.addActionListener(e -> {
 
                         new StudentManagementFrame().setVisible(true);
 
                 });
 
-                JButton courseButton = createMenuButton("Courses");
+                JButton courseButton = createMenuButton("📚 Courses");
                 courseButton.addActionListener(e -> {
                         new CourseManagementFrame().setVisible(true);
                 });
-                JButton assignmentButton = createMenuButton("Assignments");
+                JButton assignmentButton = createMenuButton("📝 Assignments");
                 assignmentButton.addActionListener(e -> {
                         new AssignmentManagementFrame().setVisible(true);
                 });
-                JButton reportButton = createMenuButton("Reports");
-                JButton reviewButton = createMenuButton("Review");
+                JButton reportButton = createMenuButton("📊 Reports");
+                JButton reviewButton = createMenuButton("🔍 Review");
                 reportButton.addActionListener(e -> {
                         new ReportFrame().setVisible(true);
 
@@ -92,9 +97,9 @@ public class DashboardFrame extends JFrame {
                         new SubmissionReviewFrame().setVisible(true);
 
                 });
-                JButton logoutButton = createMenuButton("Logout");
+                JButton logoutButton = createMenuButton("🚪 Logout");
 
-                JButton resultButton = createMenuButton("My Results");
+                JButton resultButton = createMenuButton("🎓 My Results");
 
                 resultButton.addActionListener(e -> {
 
@@ -138,10 +143,14 @@ public class DashboardFrame extends JFrame {
 
                 }
 
-                JPanel centerPanel = new JPanel(new FlowLayout(
-                                FlowLayout.CENTER,
-                                30,
-                                30));
+                JPanel centerPanel = new JPanel();
+
+                centerPanel.setLayout(
+                                new GridLayout(
+                                                2,
+                                                3,
+                                                35,
+                                                35));
 
                 centerPanel.setBorder(
                                 BorderFactory.createEmptyBorder(20, 20, 20, 20));
@@ -215,22 +224,31 @@ public class DashboardFrame extends JFrame {
 
                 JButton button = new JButton(text);
 
-                button.setFont(new Font("Segoe UI", Font.BOLD, 18));
+                button.setFont(new Font("Segoe UI", Font.BOLD, 20));
 
-                button.setFocusPainted(false);
+                button.setPreferredSize(new Dimension(230, 130));
 
                 button.setBackground(new Color(52, 152, 219));
 
                 button.setForeground(Color.WHITE);
 
-                button.setPreferredSize(new Dimension(200, 100));
+                button.setFocusPainted(false);
 
-                button.setBorder(BorderFactory.createLineBorder(
-                                new Color(41, 128, 185),
-                                2));
+                button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+                button.setBorder(BorderFactory.createCompoundBorder(
+
+                                BorderFactory.createLineBorder(
+                                                new Color(41, 128, 185),
+                                                2),
+
+                                BorderFactory.createEmptyBorder(
+                                                20,
+                                                20,
+                                                20,
+                                                20)));
 
                 return button;
-
         }
 
 }

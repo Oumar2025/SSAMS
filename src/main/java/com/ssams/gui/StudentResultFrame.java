@@ -11,6 +11,7 @@ import java.io.File;
 public class StudentResultFrame extends JFrame {
 
     private JTable table;
+
     private JLabel lblSubmitted;
 
     private JLabel lblReviewed;
