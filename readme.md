@@ -1,33 +1,28 @@
-# 🎓 Student Scholarship and Academic Management System (SSAMS)
+# 🎓 Smart Student Assignment Submission Management System (SSAMS)
 
-## 📖 Overview
+## 📖 Project Overview
 
-The **Student  Management System (SSAMS)** is a Java desktop application developed using **Java Swing**, **JDBC**, **MySQL**, and **Maven**.
+The **Smart Student Assignment Submission Management System (SSAMS)** is a desktop-based application developed using **Java**, **Java Swing**, **JDBC**, **MySQL**, and **Maven**.
 
-The purpose of the system is to help educational institutions manage students, courses, scholarships, and academic records through a user-friendly graphical interface.
+The system is designed to simplify academic assignment management by providing a centralized platform for administrators, lecturers, and students. It allows users to manage students, courses, assignments, submissions, reviews, and reports through a user-friendly graphical interface.
 
-This project is being developed as a university Software Engineering project and follows Object-Oriented Programming (OOP) principles with a layered architecture.
+This project was developed as part of the **Object Oriented Programming** course at **Nusa Putra University**.
 
 ---
 
 # 🚀 Technologies Used
 
-- Java 8+
-- Java Swing (GUI)
+- Java
+- Java Swing
 - JDBC
-- MySQL 9.x
+- MySQL
 - Maven
-- VS Code
-- Git
-- GitHub
+- Git & GitHub
+- iText PDF
 
 ---
 
 # 📂 Project Structure
-
-
-### Home Page
-![Project](Image/Folders.png)
 
 ```
 SSAMS
@@ -37,246 +32,229 @@ SSAMS
 │       └── java
 │           └── com
 │               └── ssams
-│                   │
 │                   ├── database
-│                   │     DatabaseManager.java
-│                   │
 │                   ├── gui
-│                   │     LoginFrame.java
-│                   │     DashboardFrame.java
-│                   │     StudentManagementFrame.java
-│                   │     CourseManagementFrame.java
-│                   │
 │                   ├── model
-│                   │     User.java
-│                   │     Student.java
-│                   │     Course.java
-│                   │
 │                   ├── service
-│                   │     LoginService.java
-│                   │     StudentService.java
-│                   │     CourseService.java
-│                   │
-│                   └── Main.java
+│                   ├── Session.java
+│                   ├── Main.java
+│                   └── App.java
 │
+├── uploads
 ├── pom.xml
 └── README.md
 ```
 
-# UI Images
+---
 
-## Home Page
-![Project](Image/homepage.png)
+# 👥 User Roles
 
-## Login
-![Project](Image/ssamsLogin.png)
+The system supports three different user roles:
 
-## Dashboard
-![Project](Image/dashboard.png)
+### 👨‍💼 Administrator
 
-## Student
-![Project](Image/StudentManegement.png)
+- Manage Students
+- Manage Courses
+- Manage Assignments
+- Review Submissions
+- Generate Reports
 
-## CouresManagement.png
-![Project](Image/CouresManagement.png)
+### 👨‍🏫 Lecturer
 
+- Manage Assignments
+- Review Student Submissions
+- Grade Assignments
+- Generate Reports
 
-## Structer
-![Project](Image/AssignmentManagement.png)
+### 👨‍🎓 Student
+
+- View Assignments
+- Upload Assignment Files
+- View Results and Feedback
 
 ---
 
+# ⭐ Main Features
 
+### 🔐 Authentication
 
+- Secure Login
+- Role-Based Access Control
+- Session Management
+
+### 👨‍🎓 Student Management
+
+- Add Student
+- Update Student
+- Delete Student
+- View Students
+
+### 📚 Course Management
+
+- Add Course
+- Update Course
+- Delete Course
+- View Courses
+
+### 📝 Assignment Management
+
+- Create Assignments
+- Update Assignments
+- Delete Assignments
+- View Assignment List
+
+### 📤 Assignment Submission
+
+- Upload Assignment Files
+- View Submitted Assignments
+
+### 📋 Submission Review
+
+- Open Submitted Files
+- Grade Assignments
+- Provide Feedback
+
+### 📊 Reports
+
+- Student Reports
+- PDF Export
+- CSV Export
+
+---
+
+# 🔄 System Workflow
+
+```
+User Login
+     │
+     ▼
+Authentication
+     │
+     ▼
+Dashboard
+     │
+ ┌───┼───────────────┐
+ │   │               │
+ ▼   ▼               ▼
+Admin Lecturer    Student
+ │      │             │
+ ▼      ▼             ▼
+Manage Review    Submit
+Data   Work      Assignment
+ │      │             │
+ └──────┼─────────────┘
+        ▼
+     Database
+        │
+        ▼
+      Reports
+```
+
+---
 
 # 🗄 Database
 
-Database Name
+**Database Name**
 
 ```
 ssams
 ```
 
-Current Tables
+### Main Tables
 
-```
-users
-students
-courses
-```
-
----
-
-# ✨ Features Implemented
-
-## Authentication
-
-- Login Screen
-- Username & Password Validation
-- Database Authentication
+- users
+- students
+- courses
+- assignments
+- submissions
 
 ---
 
-## Dashboard
+# 📸 System Screenshots
 
-- Main Dashboard
-- Navigation Buttons
-- Open Student Management
-- Open Course Management
+## Login
+
+> *(Insert Login Screenshot Here)*
+
+---
+
+## Administrator Dashboard
+
+> *(Insert Administrator Dashboard Screenshot Here)*
 
 ---
 
 ## Student Management
 
-Current Features
-
-- Add Student
-- View Students
-- Update Student
-- Delete Student
-- JTable Display
-- Automatic Refresh
-- Clear Form
-
-Student Information
-
-- Student Number
-- Name
-- Email
-- Course ID
+> *(Insert Student Management Screenshot Here)*
 
 ---
 
 ## Course Management
 
-Current Features
-
-- Add Course
-
-In Progress
-
-- View Courses
-- Update Course
-- Delete Course
+> *(Insert Course Management Screenshot Here)*
 
 ---
 
-## Database Connectivity
+## Assignment Management
 
-- JDBC Connection
-- Connection Pooling Ready
-- Automatic Close Connection
-- Exception Handling
+> *(Insert Assignment Management Screenshot Here)*
 
 ---
 
-# 🧱 Architecture
+## Reports
 
-The project follows a layered architecture.
-
-```
-GUI
- ↓
-Service
- ↓
-Database Manager
- ↓
-MySQL Database
-```
-
-Models are used for data representation.
-
-```
-GUI
- ↓
-Model
- ↓
-Service
- ↓
-Database
-```
+> *(Insert Reports Screenshot Here)*
 
 ---
 
-# 🛠 Development Progress
+## Lecturer Dashboard
 
-## Phase 1
-
-✔ Project Setup
-
-✔ Maven Configuration
-
-✔ Package Structure
-
-✔ Database Connection
+> *(Insert Lecturer Dashboard Screenshot Here)*
 
 ---
 
-## Phase 2
+## Submission Review
 
-✔ Login System
-
-✔ Dashboard
+> *(Insert Submission Review Screenshot Here)*
 
 ---
 
-## Phase 3
+## Student Dashboard
 
-✔ Student CRUD
-
-- Create
-- Read
-- Update
-- Delete
+> *(Insert Student Dashboard Screenshot Here)*
 
 ---
 
-## Phase 4
+## My Assignments
 
-🔄 Course CRUD
-
-Completed
-
-- Add Course
-
-Remaining
-
-- View Course
-- Update Course
-- Delete Course
+> *(Insert My Assignments Screenshot Here)*
 
 ---
 
-## Future Work
+## My Results
 
-- Reports
-- Statistics Dashboard
-- Input Validation
-- UI Improvements
+> *(Insert My Results Screenshot Here)*
 
 ---
 
-# ▶ Running the Project
+# ⚙️ Installation
 
-Clone repository
+Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/SSAMS.git
+git clone https://github.com/Oumar2025/SSAMS.git
 ```
 
-Open project
+Open the project using **Visual Studio Code** or your preferred Java IDE.
 
-```
-VS Code
-```
-
-Compile
+Compile the project:
 
 ```bash
 mvn clean compile
 ```
 
-Run
+Run the application:
 
 ```bash
 mvn exec:java "-Dexec.mainClass=com.ssams.Main"
@@ -284,84 +262,46 @@ mvn exec:java "-Dexec.mainClass=com.ssams.Main"
 
 ---
 
-# 🗄 MySQL Configuration
+# 🛠 Requirements
 
-Database
-
-```
-ssams
-```
-
-Example
-
-```java
-URL = jdbc:mysql://localhost:6630/ssams
-
-USER = root
-
-PASSWORD = ********
-```
+- Java JDK 8 or later
+- Maven
+- MySQL
+- Visual Studio Code (or IntelliJ IDEA / Eclipse)
 
 ---
 
-# 📷 Screenshots
+# 🚀 Future Improvements
 
-Login Screen
-
-*(Add Screenshot)*
-
-Dashboard
-
-*(Add Screenshot)*
-
-Student Management
-
-*(Add Screenshot)*
-
-Course Management
-
-*(Add Screenshot)*
+- Email Notifications
+- Cloud Storage Integration
+- Mobile Application
+- Online Deployment
+- Analytics Dashboard
+- Multi-language Support
 
 ---
 
-# 📌 Current Status
+# 👨‍💻 Authors
 
-Project Completion
+### Prepared By
 
-Approximately **80%**
+- **FOFANA OUMAROU**
+- **IBRAHIMA DRAME**
 
-Completed
+**Course:** Object Oriented Programming
 
-- Database Connection
-- Login
-- Dashboard
-- Student CRUD
-- Course Add
+**Lecturers:**
 
-Currently Working On
+- ALUN SUJJADA, S.Kom., M.T
+- NUGRAHA, M.Kom
 
-- Complete Course CRUD
-
-Next Milestones
-
-- Reports
-- Statistics Dashboard
-- Validation
-
----
-
-# 👨‍💻 Author
-
-FOFANA OUMARA
-
-Bachelor of Information Technology
+**University:**
 
 Nusa Putra University
-
-Indonesia
 
 ---
 
 # 📄 License
 
-This project is developed for educational purposes.
+This project was developed for educational purposes as part of the **Object Oriented Programming** course at **Nusa Putra University**.
